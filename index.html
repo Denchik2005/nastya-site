@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1f2e">
+<meta name="robots" content="noindex, nofollow">
+<title>Нам 2,5 роки ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❤️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Фонова музика: файл singl/night.mp3 -->
+<audio id="bgm" loop preload="auto">
+  <source src="singl/night.mp3" type="audio/mpeg">
+  <source src="singl/night.m4a" type="audio/mp4">
+</audio>
+
+<div id="hearts" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Вхід -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-heart" aria-hidden="true">❤</div>
+    <h1 id="gate-title">Для Насті</h1>
+    <p class="gate-sub">Тут зібрано наші 2,5 роки.<br>Щоб відкрити, введи дату, з якої все почалось.</p>
+    <form id="gate-form" autocomplete="off">
+      <label class="visually-hidden" for="gate-input">Дата</label>
+      <input id="gate-input" type="text" inputmode="numeric" placeholder="дд.мм.рррр" maxlength="10">
+      <button type="submit" class="btn">Відкрити ❤</button>
+    </form>
+    <p id="gate-hint" class="gate-hint" aria-live="polite">Підказка: день, коли я запитав «Будеш моєю дівчиною?»</p>
+    <button id="gate-continue" class="btn" type="button" hidden>Продовжити ❤</button>
+  </div>
+</div>
+
+<!-- Керування музикою -->
+<div id="music" hidden>
+  <button id="music-btn" type="button" aria-label="Увімкнути або вимкнути музику">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-label">YAKTAK — Уночі</span>
+  </button>
+</div>
+
+<!-- Меню розділів -->
+<button id="menu-btn" type="button" aria-label="Меню розділів" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="menu" aria-label="Розділи">
+  <p class="menu-title">Наша історія</p>
+  <a href="#c1"><span>1</span>Два дні народження, які ми зробили святом</a><a href="#c2"><span>2</span>Наші родини, які стали однією</a><a href="#c3"><span>3</span>Вечори, які ми забираємо з собою</a><a href="#c4"><span>4</span>Наші два роки</a><a href="#c5"><span>5</span>30 вересня. Наш дім</a><a href="#c6"><span>6</span>Львів: мрія, яка здійснилась</a><a href="#c7"><span>7</span>Сергій. Друг, який став родиною</a><a href="#c8"><span>8</span>Наші маленькі ритуали</a><a href="#c9"><span>9</span>Коли було важко</a><a href="#c10"><span>10</span>Дизайнер і розробник</a><a href="#c11"><span>11</span>Що вже збулося і що ще попереду</a><a href="#c12"><span>12</span>За що я тобі вдячний</a><a href="#c13"><span>13</span>30 місяців — 30 причин</a><a href="#c14"><span>14</span>Моє кохання</a><a href="#c15"><span>15</span>Моя обіцянка</a>
+</nav>
+
+<main>
+  <!-- Головний екран -->
+  <header class="hero" id="top">
+    <div class="hero-bg" style="background-image:url('img/6.jpg')"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker">12.06.2024 — 12.12.2026</p>
+      <h1 class="hero-title">Нам <span>2,5</span> роки</h1>
+      <p class="hero-script">Моя киця, моя маленька ❤</p>
+      <div class="counter" id="counter" aria-live="off">
+        <div><b id="c-y">0</b><span id="l-y">років</span></div>
+        <div><b id="c-m">0</b><span id="l-m">місяців</span></div>
+        <div><b id="c-d">0</b><span id="l-d">днів</span></div>
+        <div><b id="c-h">0</b><span id="l-h">годин</span></div>
+        <div><b id="c-i">0</b><span id="l-i">хвилин</span></div>
+        <div><b id="c-s">0</b><span id="l-s">секунд</span></div>
+      </div>
+      <p class="hero-total">Разом уже <b id="c-total">913</b> днів, і кожен — з тобою</p>
+    </div>
+    <a class="scroll-hint" href="#intro" aria-label="Прокрутити вниз"><span></span></a>
+  </header>
+
+  <!-- Вступ -->
+  <section class="chapter intro" id="intro">
+    <div class="wrap">
+      <div class="letter" data-reveal>
+        <p class="sal">Моя маленька, моя киця ❤️</p>
+        <p>Ось уже два з половиною роки ми разом 🤗 Тридцять місяців. Дев’ятсот тринадцять днів. Я навіть порахував, бо хотів побачити цю цифру: вона здається великою, але водночас таке відчуття, ніби все це був один довгий вечір, який не хочеться закінчувати.</p>
+        <p>На два роки я не писав тобі великого привітання, адже ми все сказали одне одному в очі — вночі, на балконі восьмого поверху, з тортиком і свічкою. Але за ці пів року в нашому житті змінилося найголовніше, і залишити це без слів я не зміг.</p>
+        <p>Це продовження нашої історії. Минулі листи закінчувалися роком і півтора, а тут — усе, що було потім: наш спільний дім, наші нові звички, Львів, твої вісімнадцять і мої двадцять, наші родини, прощання з другом і навіть перший сніг цього року. Читай не поспішаючи й дивись на фото: на кожному з них — ми 💋</p>
+      </div>
+      <div class="gallery " style="--sum:2.833"><figure style="--ar:1.3333" data-full="img/10.jpg" data-cap=""><img src="img/s/10.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Наше фото 10"></figure><figure style="--ar:0.7500" data-full="img/14.jpg" data-cap=""><img src="img/s/14.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 14"></figure><figure style="--ar:0.7500" data-full="img/13.jpg" data-cap=""><img src="img/s/13.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 13"></figure></div>
+<div class="gallery " style="--sum:1.833"><figure style="--ar:0.7500" data-full="img/12.jpg" data-cap=""><img src="img/s/12.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 12"></figure><figure style="--ar:0.3333" data-full="img/15.jpg" data-cap=""><img src="img/s/15.jpg" width="500" height="1500" loading="lazy" decoding="async" alt="Наше фото 15"></figure><figure style="--ar:0.7500" data-full="img/44.jpg" data-cap=""><img src="img/s/44.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 44"></figure></div>
+
+    </div>
+  </section>
+
+<section class="chapter" id="c1">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🎂</span>
+      <span class="chapter-num">Розділ 1</span>
+      <h2>Два дні народження, які ми зробили святом</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Є дати, які належать комусь одному, а святкуються вдвох. Твоє вісімнадцятиріччя було саме таким днем. Рожево-золоті кульки «1» і «8» у коридорі, діадема в тебе на голові, бордова сукня й усмішка, від якої в кімнаті ставало світліше. Я стояв поруч, цілував тебе в щоку й думав: моя дівчинка стала повнолітньою, а я щасливий, що можу бути поруч не лише з повідомленням чи сюрпризом після десятихвилинного рішення, а просто — поруч, у цю мить.</p>
+    <div class="gallery " style="--sum:1.500"><figure style="--ar:0.7500" data-full="img/48.jpg" data-cap="Твої 18"><img src="img/s/48.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Твої 18"><figcaption>Твої 18</figcaption></figure><figure style="--ar:0.7500" data-full="img/47.jpg" data-cap=""><img src="img/s/47.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 47"></figure></div>
+
+    <p data-reveal>А потім настали мої двадцять. Ти знаєш: я ніколи не любив свій день народження. Для мене це був звичайний день, який краще пережити тихо. Але ти вирішила, що цього разу так не буде. Срібні кульки з цифрою 20 над ліжком, подарунки з серденьками й торт, на якому написано: «Я хотіла подарувати BMW, але грошей вистачило тільки на тортик». Я розсміявся — і водночас відчув, що це найкращий подарунок із можливих: ти перетворила нашу мрію про BMW на жарт, у якому більше любові, ніж у будь-якому дорогому подарунку.</p>
+    <div class="gallery " style="--sum:1.875"><figure style="--ar:0.5625" data-full="img/49.jpg" data-cap="Мої 20"><img src="img/s/49.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Мої 20"><figcaption>Мої 20</figcaption></figure><figure style="--ar:0.5625" data-full="img/50.jpg" data-cap="«…грошей вистачило тільки на тортик»"><img src="img/s/50.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="«…грошей вистачило тільки на тортик»"><figcaption>«…грошей вистачило тільки на тортик»</figcaption></figure><figure style="--ar:0.7500" data-full="img/51.jpg" data-cap=""><img src="img/s/51.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 51"></figure></div>
+
+    <p data-reveal>Ти зробила день, який я не любив, теплим і по-справжньому емоційним. І я нарешті зрозумів те, що раніше не вмів: свято — це не дата в календарі, а людина поруч. Тому обіцяю: колись ми з’їмо такий торт уже на сидіннях справжнього BMW 😄</p>
+  </div>
+</section>
+
+<section class="chapter" id="c2">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">👨‍👩‍👧</span>
+      <span class="chapter-num">Розділ 2</span>
+      <h2>Наші родини, які стали однією</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>Одна з найважливіших речей, що сталися з нами за цей час: наші родини перестали бути «твоєю» і «моєю». Твоя мама, твій тато, Жека, Ліза — у вашому домі я давно не гість. А мої рідні тепер знають тебе так, ніби ти завжди була поруч.</p>
+    <p data-reveal>Я вже писав про приїзд моєї мами, але те, як усе було на весіллі моєї сестри Саші, не можна було пропустити. Мама, сестра з чоловіком Сашею, його тато, ти і я — ми стояли разом в одному кадрі, ніби знали одне одного все життя. Ти була в ніжному бежевому костюмі, ми обіймалися на тлі зелені, фотографувалися, сиділи за святковим столом, а я вручив мамі квіти — і поруч були ти й ця неймовірна теплота, яку важко описати.</p>
+    <div class="gallery " style="--sum:3.278"><figure style="--ar:1.7778" data-full="img/1.jpg" data-cap="З мамою, сестрою та її чоловіком"><img src="img/s/1.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="З мамою, сестрою та її чоловіком"><figcaption>З мамою, сестрою та її чоловіком</figcaption></figure><figure style="--ar:1.5000" data-full="img/52.jpg" data-cap=""><img src="img/s/52.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="Наше фото 52"></figure></div>
+
+    <div class="gallery " style="--sum:1.468"><figure style="--ar:0.6880" data-full="img/2.jpg" data-cap=""><img src="img/s/2.jpg" width="1032" height="1500" loading="lazy" decoding="async" alt="Наше фото 2"></figure><figure style="--ar:0.7800" data-full="img/53.jpg" data-cap=""><img src="img/s/53.jpg" width="1170" height="1500" loading="lazy" decoding="async" alt="Наше фото 53"></figure></div>
+
+    <div class="gallery " style="--sum:2.174"><figure style="--ar:0.6740" data-full="img/54.jpg" data-cap=""><img src="img/s/54.jpg" width="1011" height="1500" loading="lazy" decoding="async" alt="Наше фото 54"></figure><figure style="--ar:0.7500" data-full="img/55.jpg" data-cap=""><img src="img/s/55.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 55"></figure><figure style="--ar:0.7500" data-full="img/57.jpg" data-cap=""><img src="img/s/57.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 57"></figure></div>
+
+    <div class="gallery " style="--sum:2.906"><figure style="--ar:1.5723" data-full="img/56.jpg" data-cap="Одна велика родина"><img src="img/s/56.jpg" width="1500" height="954" loading="lazy" decoding="async" alt="Одна велика родина"><figcaption>Одна велика родина</figcaption></figure><figure style="--ar:1.3333" data-full="img/58.jpg" data-cap="Квіти для мами"><img src="img/s/58.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Квіти для мами"><figcaption>Квіти для мами</figcaption></figure></div>
+
+    <p data-reveal>А ще були їхні приїзди до Одеси: кіно, посиденьки за столом, довгі розмови, песик у сестри на руках і наші великі пальці вгору на фото. Коли вони були в місті, ми збиралися разом так часто, що це стало схожим на маленьку традицію. З ними нам було по-домашньому.</p>
+    <div class="gallery " style="--sum:2.133"><figure style="--ar:1.3333" data-full="img/30.jpg" data-cap=""><img src="img/s/30.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Наше фото 30"></figure><figure style="--ar:0.8000" data-full="img/34.jpg" data-cap=""><img src="img/s/34.jpg" width="1024" height="1280" loading="lazy" decoding="async" alt="Наше фото 34"></figure></div>
+
+    <div class="gallery " style="--sum:3.556"><figure style="--ar:1.7778" data-full="img/40.jpg" data-cap=""><img src="img/s/40.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Наше фото 40"></figure><figure style="--ar:1.7778" data-full="img/41.jpg" data-cap=""><img src="img/s/41.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Наше фото 41"></figure></div>
+
+    <p data-reveal>Ліза, яку я називаю принцесою, — окрема історія. Та сама Ліза, яка колись зустрічала мене радісним «Де!», тепер уже справжня принцеса, а для мене — наче рідна. Ти з нею така ніжна, що я дивлюся на вас і бачу, якою колись ти будеш мамою. Сподіваюся, ти не образишся, що я це сказав уголос 😄</p>
+    <div class="gallery " style="--sum:2.077"><figure style="--ar:1.5147" data-full="img/38.jpg" data-cap="Принцеса Ліза"><img src="img/s/38.jpg" width="1033" height="682" loading="lazy" decoding="async" alt="Принцеса Ліза"><figcaption>Принцеса Ліза</figcaption></figure><figure style="--ar:0.5625" data-full="img/39.jpg" data-cap="Відеодзвінок із моїми рідними"><img src="img/s/39.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Відеодзвінок із моїми рідними"><figcaption>Відеодзвінок із моїми рідними</figcaption></figure></div>
+
+    <p data-reveal>Навіть мої відеодзвінки з рідними тепер із тобою в кадрі: ти махаєш, усміхаєшся, знаходиш потрібні слова — і всі по той бік екрана теж усміхаються. Ти стала частиною й цих розмов.</p>
+  </div>
+</section>
+
+<section class="chapter" id="c3">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🌧️</span>
+      <span class="chapter-num">Розділ 3</span>
+      <h2>Вечори, які ми забираємо з собою</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Ми ходили на концерт біля самого моря. Погода вирішила, що романтики замало, і додала дощ. Ми стояли мокрі, щасливі й поцілувалися під дощем — зовсім як колись, під грозою, на лавці в твоєму дворі. Схоже, наше кохання не боїться негоди: воно її чекає 😄</p>
+    <p data-reveal>Інший вечір: день народження твого університету в банкетному залі «Ренесанс». Концерт Калуша, музика, багато людей, а я бачив лише тебе. Я був у сорочці, а ти — у чудовій гарній сукні, і сяяла, ніби маленьке сонечко. Це був один із тих вечорів, коли хочеться, щоб час ішов повільніше.</p>
+    <div class="gallery " style="--sum:1.500"><figure style="--ar:0.7500" data-full="img/22.jpg" data-cap="Ренесанс"><img src="img/s/22.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Ренесанс"><figcaption>Ренесанс</figcaption></figure><figure style="--ar:0.7500" data-full="img/69.jpg" data-cap=""><img src="img/s/69.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 69"></figure></div>
+
+    <p data-reveal>А ще були просто вечори. Парк, ліхтарі, твій червоний светр, мої обійми, жарти й фотографії, на яких ми то серйозні, то показуємо язики. Ми часто не знали, куди йдемо, зате чудово знали, з ким.</p>
+    <div class="gallery " style="--sum:4.000"><figure style="--ar:1.3333" data-full="img/17.jpg" data-cap=""><img src="img/s/17.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Наше фото 17"></figure><figure style="--ar:1.3333" data-full="img/25.jpg" data-cap=""><img src="img/s/25.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Наше фото 25"></figure><figure style="--ar:1.3333" data-full="img/33.jpg" data-cap=""><img src="img/s/33.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Наше фото 33"></figure></div>
+
+    <div class="gallery " style="--sum:2.083"><figure style="--ar:0.7500" data-full="img/32.jpg" data-cap=""><img src="img/s/32.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 32"></figure><figure style="--ar:1.3333" data-full="img/64.jpg" data-cap=""><img src="img/s/64.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Наше фото 64"></figure></div>
+<div class="gallery " style="--sum:2.083"><figure style="--ar:1.3333" data-full="img/62.jpg" data-cap=""><img src="img/s/62.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Наше фото 62"></figure><figure style="--ar:0.7493" data-full="img/63.jpg" data-cap=""><img src="img/s/63.jpg" width="1124" height="1500" loading="lazy" decoding="async" alt="Наше фото 63"></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter" id="c4">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🥂</span>
+      <span class="chapter-num">Розділ 4</span>
+      <h2>Наші два роки</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>12 червня 2026 року. Рівно два роки з того вечора в парку на лавці, коли ти сказала «так» кільцю від ключів. Цього разу я не писав листа: ми зустріли цю дату вночі, рівно о 00:00, у мене вдома, з тортиком і свічкою-двійкою на восьмому поверсі.</p>
+    <div class="gallery " style="--sum:1.428"><figure style="--ar:0.7080" data-full="img/5.jpg" data-cap="Наш тортик"><img src="img/s/5.jpg" width="1062" height="1500" loading="lazy" decoding="async" alt="Наш тортик"><figcaption>Наш тортик</figcaption></figure><figure style="--ar:0.7200" data-full="img/6.jpg" data-cap=""><img src="img/s/6.jpg" width="1080" height="1500" loading="lazy" decoding="async" alt="Наше фото 6"></figure></div>
+
+    <p data-reveal>Ми фотографувалися на балконі: нічне місто, вогники, ми вдвох і тиша. А потім була ніч, про яку знаємо тільки ми двоє 💋</p>
+    <p data-reveal>Вдень були ресторан і романтична вечеря, бокали вина, тост за нас і за ще багато таких років. А потім набережна: море, вітер у твоєму волоссі й ми, які зовсім не хотіли додому. Мені подобається, що наші дати не потребують гучних слів. Достатньо тебе, мене і трохи свічок.</p>
+    <div class="gallery " style="--sum:1.499"><figure style="--ar:0.7500" data-full="img/9.jpg" data-cap="За нас"><img src="img/s/9.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="За нас"><figcaption>За нас</figcaption></figure><figure style="--ar:0.7493" data-full="img/7.jpg" data-cap=""><img src="img/s/7.jpg" width="1124" height="1500" loading="lazy" decoding="async" alt="Наше фото 7"></figure></div>
+
+    <div class="gallery " style="--sum:4.004"><figure style="--ar:1.3345" data-full="img/11.jpg" data-cap=""><img src="img/s/11.jpg" width="1500" height="1124" loading="lazy" decoding="async" alt="Наше фото 11"></figure><figure style="--ar:1.3345" data-full="img/8.jpg" data-cap=""><img src="img/s/8.jpg" width="1500" height="1124" loading="lazy" decoding="async" alt="Наше фото 8"></figure><figure style="--ar:1.3345" data-full="img/20.jpg" data-cap=""><img src="img/s/20.jpg" width="1500" height="1124" loading="lazy" decoding="async" alt="Наше фото 20"></figure></div>
+
+    <div class="gallery " style="--sum:2.084"><figure style="--ar:1.3345" data-full="img/71.jpg" data-cap=""><img src="img/s/71.jpg" width="1500" height="1124" loading="lazy" decoding="async" alt="Наше фото 71"></figure><figure style="--ar:0.7493" data-full="img/70.jpg" data-cap="Її футболка каже все"><img src="img/s/70.jpg" width="1124" height="1500" loading="lazy" decoding="async" alt="Її футболка каже все"><figcaption>Її футболка каже все</figcaption></figure></div>
+
+    <p data-reveal>На одному з фото ти в футболці «I ♥ my girlfriend», а я поруч. Знаєш, цей напис говорить за мене краще за будь-яку промову. Бо так воно і є: я люблю свою дівчину. Дуже.</p>
+  </div>
+</section>
+
+<section class="chapter" id="c5">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🏠</span>
+      <span class="chapter-num">Розділ 5</span>
+      <h2>30 вересня. Наш дім</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Ми давно думали про те, щоб жити разом. І домовлялися чесно: коли я буду впевнений у своїх фінансових можливостях. Мені хотілося, щоб це було не просто «ну давай», а рішення, за яке я можу відповідати. І тут життя вирішило допомогти по-своєму.</p>
+    <p data-reveal>Твоя мама запропонувала: в Одесі є квартира, у якій жила ти, то навіщо витрачати гроші на іншу, якщо можна жити в цій? І додала, що їй буде спокійніше, коли я поруч із тобою: пізно зустрічатиму тебе з університету, допомагатиму. Ці слова для мене значили дуже багато: це була довіра, яку треба виправдовувати щодня.</p>
+    <p data-reveal>Ми довго думали, зважували всі «за» і «проти» і зрозуміли: це чудова можливість. Нарешті жити разом — і трохи легше фінансово, бо витрати тепер лише на комуналку, їжу та особисті справи.</p>
+    <p data-reveal>30 вересня ми переїхали. Жека якраз був в Одесі, твоя мама дала машину, і він допоміг мені перевезти всі речі зі старої квартири, яку я знімав і де жив сам. Так закінчилося моє самотнє життя. Ще ніколи переїзд не був таким легким: я їхав не просто з речами, а до тебе.</p>
+    <p data-reveal>Найцікавіше, що ми майже не помітили, як почали жити разом. До цього я то в тебе, то ти в мене, тижнями були поруч, тож давно звикли одне до одного. Просто тепер наші речі в одній квартирі. З побутом проблем не було й немає: ми давно домовилися, що все робитимемо разом — готувати, прибирати, а коли в когось є час і бажання, той може й сам. Так і робимо. Фінансові питання зараз на мені, бо я чоловік, але ти завжди намагаєшся чимось допомогти, навіть дрібницями — наприклад, купити нам шаурму. Це неймовірно цінно й приємно для мене, і за такі дрібниці я кохаю тебе ще більше.</p>
+    <p data-reveal>А ще в нас удома з’явилася наша перша спільна ялинка — з гірляндою і плюшевими ведмедиками, що вмостилися поруч. І пластилінові новорічні фігурки, які ми ліпили разом: сніговик, олені, пряникові чоловічки, цукрові палички й віночок. Ти ліпила милі й гарні, а я, як завжди, щось своє 😄</p>
+    <div class="gallery " style="--sum:2.250"><figure style="--ar:0.7500" data-full="img/23.jpg" data-cap=""><img src="img/s/23.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 23"></figure><figure style="--ar:0.7500" data-full="img/24.jpg" data-cap="Наша перша ялинка"><img src="img/s/24.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наша перша ялинка"><figcaption>Наша перша ялинка</figcaption></figure><figure style="--ar:0.7500" data-full="img/26.jpg" data-cap="Наші фігурки"><img src="img/s/26.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наші фігурки"><figcaption>Наші фігурки</figcaption></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter" id="c6">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🍂</span>
+      <span class="chapter-num">Розділ 6</span>
+      <h2>Львів: мрія, яка здійснилась</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>Це була наша давня мрія — і ось ми вже ходимо вулицями Львова. Ми поїхали погуляти й побачитись із моєю сестрою та її чоловіком. Осінь, жовте листя, бруківка, кав’ярні, оглядові майданчики... Це місто виявилося ще кращим, ніж ми уявляли.</p>
+    <div class="gallery " style="--sum:1.313"><figure style="--ar:0.7500" data-full="img/18.jpg" data-cap="«Тримаюсь, бо крутишся, а ти?»"><img src="img/s/18.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="«Тримаюсь, бо крутишся, а ти?»"><figcaption>«Тримаюсь, бо крутишся, а ти?»</figcaption></figure><figure style="--ar:0.5627" data-full="img/19.jpg" data-cap=""><img src="img/s/19.jpg" width="844" height="1500" loading="lazy" decoding="async" alt="Наше фото 19"></figure></div>
+
+    <p data-reveal>Ми обіймалися над містом, і ти в бежевій куртці та пов’язці з перлинками дивилася на мене знизу вгору, а я не міг не фотографувати. Вітер, осіннє листя, ти, що притулилася до мене, заплющивши очі, — такого кадру не придумати навмисно.</p>
+    <div class="gallery " style="--sum:2.144"><figure style="--ar:0.7148" data-full="img/31.jpg" data-cap=""><img src="img/s/31.jpg" width="915" height="1280" loading="lazy" decoding="async" alt="Наше фото 31"></figure><figure style="--ar:0.7148" data-full="img/35.jpg" data-cap=""><img src="img/s/35.jpg" width="915" height="1280" loading="lazy" decoding="async" alt="Наше фото 35"></figure><figure style="--ar:0.7140" data-full="img/65.jpg" data-cap=""><img src="img/s/65.jpg" width="1071" height="1500" loading="lazy" decoding="async" alt="Наше фото 65"></figure></div>
+
+    <p data-reveal>Ми знайшли стіну з графіті, і в мене тепер є улюблене фото з підписом «Тримаюсь, бо крутишся, а ти?». Мабуть, це про нас. А ще були термос і торт-спик «Херсон» — бо гуляти по Львову краще з теплим напоєм і чимось солодким.</p>
+    <div class="gallery " style="--sum:1.465"><figure style="--ar:0.7500" data-full="img/36.jpg" data-cap="Наш пайок"><img src="img/s/36.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наш пайок"><figcaption>Наш пайок</figcaption></figure><figure style="--ar:0.7147" data-full="img/66.jpg" data-cap=""><img src="img/s/66.jpg" width="1072" height="1500" loading="lazy" decoding="async" alt="Наше фото 66"></figure></div>
+
+    <div class="gallery " style="--sum:1.514"><figure style="--ar:0.7140" data-full="img/67.jpg" data-cap=""><img src="img/s/67.jpg" width="1071" height="1500" loading="lazy" decoding="async" alt="Наше фото 67"></figure><figure style="--ar:0.8000" data-full="img/68.jpg" data-cap=""><img src="img/s/68.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Наше фото 68"></figure></div>
+
+    <p data-reveal>Я рідко кажу це вголос, але скажу тут: я щасливий, що ми здійснили цю мрію разом. І це лише одна з наших мрій. Попереду їх ще багато.</p>
+  </div>
+</section>
+
+<section class="chapter" id="c7">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🤝</span>
+      <span class="chapter-num">Розділ 7</span>
+      <h2>Сергій. Друг, який став родиною</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Є люди, без яких наша історія просто не почалася б. Сергій — один із них. Це я підштовхнув його махати тобі біля АТБ, а він потім сидів поруч на лавці під дощем і вдавав, що дивиться в телефон, поки ми цілувалися. Футбол у мене вдома, відеочати, «А ти откуда знаєш?», Ланжерон, «Очки, очки!» — усе це був він, мій найкращий і єдиний друг.</p>
+    <p data-reveal>Ми з ним пройшли дуже багато, і в усіх моїх попередніх привітаннях знайшлося місце для нього. Тому цього разу не згадати його я просто не міг. Сергій поїхав за кордон. Ми проводили його всією компанією: зимове сонце, теплі куртки, обійми й спроби усміхатися замість того, щоб сумувати. Було гірко, не буду вдавати. Але ми не прощалися, а просто змінили відстань: ми підтримуємо зв’язок, як і раніше.</p>
+    <div class="gallery " style="--sum:1.775"><figure style="--ar:1.7753" data-full="img/21.jpg" data-cap="Прощання з Сергієм"><img src="img/s/21.jpg" width="1280" height="721" loading="lazy" decoding="async" alt="Прощання з Сергієм"><figcaption>Прощання з Сергієм</figcaption></figure></div>
+
+    <p data-reveal>А ще є наш внутрішній жарт: ми з тобою — тато й мама Поліни, а Сергій — мій брат і, звісно, дядько Поліни 😄 Так ми жартуємо, і в цьому жарті більше правди, ніж може здатися: друзі, які поруч, і є тією родиною, яку ми обираємо самі. Поліна — твоя подруга, і за те, що вона поруч із нами, я теж вдячний.</p>
+    <div class="gallery " style="--sum:1.408"><figure style="--ar:0.6580" data-full="img/29.jpg" data-cap="Наша «родина»"><img src="img/s/29.jpg" width="987" height="1500" loading="lazy" decoding="async" alt="Наша «родина»"><figcaption>Наша «родина»</figcaption></figure><figure style="--ar:0.7500" data-full="img/37.jpg" data-cap=""><img src="img/s/37.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 37"></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter" id="c8">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">☕</span>
+      <span class="chapter-num">Розділ 8</span>
+      <h2>Наші маленькі ритуали</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>Є речі, які не потрапляють на великі фото, але з них складається життя. Ранки: «доброго ранку» тепер не в телефон, а вживу, з напівзаплющеними очима, а «капа капа» нікуди не поділося. Вечори: «солодких снів» і цьом, а ще — нове: від мене масаж ніжок, а від тебе почухати мені спину. Мабуть, це найчесніший обмін у світі.</p>
+    <div class="gallery " style="--sum:3.417"><figure style="--ar:0.7500" data-full="img/43.jpg" data-cap=""><img src="img/s/43.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 43"></figure><figure style="--ar:1.3333" data-full="img/45.jpg" data-cap=""><img src="img/s/45.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Наше фото 45"></figure><figure style="--ar:1.3333" data-full="img/46.jpg" data-cap=""><img src="img/s/46.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Наше фото 46"></figure></div>
+
+    <p data-reveal>Іноді ти готуєш мені солоденьке: пахлава, трубочки, щось нове. Я бачу, як ти розкладаєш рулетики на деко, і думаю: ось вона, моя хазяюшка, та сама, що колись криво нарізала огірок. Ми дивимося серіали, їмо карбонару, дуримося, фотографуємося, а ти, бува, ловиш мене сплячим і показуєш на камеру те, що я заслужив 😄 Усе це вже наше життя, а не окремі кадри.</p>
+    <p data-reveal>А зовсім нещодавно випав перший сніг. Об одинадцятій вечора ми вийшли у двір і гралися в сніжки, ніби нам знову по десять років. Сніг лежав у тебе на капюшоні, у мене — на волоссі, і я думав: ось воно, наше «тут і зараз».</p>
+    <div class="gallery " style="--sum:3.417"><figure style="--ar:0.7500" data-full="img/3.jpg" data-cap="Твоя пахлава"><img src="img/s/3.jpg" width="1080" height="1440" loading="lazy" decoding="async" alt="Твоя пахлава"><figcaption>Твоя пахлава</figcaption></figure><figure style="--ar:1.3333" data-full="img/28.jpg" data-cap="Перший сніг"><img src="img/s/28.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Перший сніг"><figcaption>Перший сніг</figcaption></figure><figure style="--ar:1.3333" data-full="img/27.jpg" data-cap=""><img src="img/s/27.jpg" width="1500" height="1125" loading="lazy" decoding="async" alt="Наше фото 27"></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter" id="c9">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🕯️</span>
+      <span class="chapter-num">Розділ 9</span>
+      <h2>Коли було важко</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Було б нечесно писати лише про свята. У нас були й важкі дні. Фінанси — це завжди складність, і ми це знаємо. У навчанні в кожного з нас бувають свої проблеми: дедлайни, нерви, ночі над завданнями. Іноді трапляються й сварки. Але ми навчилися чути одне одного й вирішувати все разом. Нам є куди рости і що змінювати на краще, але це наша база, і вона міцна.</p>
+    <p data-reveal>Я дуже ціную твоє розуміння. Ти ніколи не робиш із грошей проблему, не просиш дорогих подарунків і просто є поруч. Саме тому я стараюся ще більше: мені так хочеться бачити твою чарівну усмішку.</p>
+    <p data-reveal>Найважчою за цей час була втрата мого двоюрідного брата. Його не стало через війну: він був військовим. Я поїхав у рідні краї на його похорон, а ти не могла бути поруч. Але твоя підтримка, навіть на відстані, була чимось, чого не замінять жодні слова. Я відчував тебе кожну секунду. Дякую тобі за це. Світла пам’ять моєму брату.</p>
+    <div class="gallery " style="--sum:1.313"><figure style="--ar:0.5625" data-full="img/60.jpg" data-cap="Світла пам’ять"><img src="img/s/60.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Світла пам’ять"><figcaption>Світла пам’ять</figcaption></figure><figure style="--ar:0.7500" data-full="img/61.jpg" data-cap=""><img src="img/s/61.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 61"></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter" id="c10">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">💻</span>
+      <span class="chapter-num">Розділ 10</span>
+      <h2>Дизайнер і розробник</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>Ти склала НМТ — не з найвищим балом, але склала, моя розумничко, — і вступила до університету. Я пишаюся тобою. Тепер ти майбутня, можливо, графічна дизайнерка. А я розробник. І знаєш, мені здається, що це ідеальна пара для майбутнього стартапу: я роблю так, щоб воно працювало, а ти — щоб воно було красивим. Ідеї в нас уже є. Хтозна, можливо, колись ми згадуватимемо цей текст як початок історії нашої першої компанії 😄</p>
+  </div>
+</section>
+
+<section class="chapter" id="c11">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">🌟</span>
+      <span class="chapter-num">Розділ 11</span>
+      <h2>Що вже збулося і що ще попереду</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>У минулих листах я розповідав, яким бачу наше майбутнє: спільний ранок, затишний дім, ялинка, свята, поїздки. Подивись, скільки з цього вже збулося. Ми живемо разом. Ми прокидаємося під одним дахом. Ми поставили нашу першу ялинку. Свята з твоєю родиною стали нашою традицією, а я їжджу до них уже не просто як хлопець, а як частина сім’ї.</p>
+    <p data-reveal>А попереду — Новий рік. Спочатку Львів, разом із тобою. Потім — Ворохта, Карпатські гори, сніг і свята з моєю сестрою та її чоловіком. А відразу після Нового року — до Миколаєва, до твоєї родини, святкувати далі. Ми їдемо, святкуємо, обіймаємося й знову їдемо, і мені це дуже подобається.</p>
+    <p data-reveal>Мрії, які я описував раніше, нікуди не зникли: наш котик, наші діточки, наша машина, наш дім, де ми сперечаємося через ламінат (бежевий проти сірого — ми обов’язково домовимося). Але тепер я знаю точно: ми вже на дорозі до цього. Бо зробили головне — навчилися бути разом.</p>
+  </div>
+</section>
+
+<section class="chapter" id="c12">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">💌</span>
+      <span class="chapter-num">Розділ 12</span>
+      <h2>За що я тобі вдячний</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька ❤️</p>
+    <p data-reveal>Я багато разів казав «дякую», але цього разу хочу сказати докладніше. Дякую за ранкове «доброго ранку» й вечірнє «капа капа». За те, що ти чухаєш мені спину, а я масажую тобі ніжки, і ми обоє вважаємо, що вийшов вигідний обмін. За пахлаву, трубочки й шаурму, яку ти приносиш просто тому, що хочеш мене потішити. За торт із BMW, який змусив мене сміятися. За те, що ти поруч у мої важкі дні, навіть коли нас розділяють кілометри. За розуміння щодо грошей і за те, що після кожної сварки ми знаходимо шлях одне до одного.</p>
+    <p data-reveal>Дякую твоїй мамі, татові й Жеці за довіру. Дякую моїй мамі та сестрі за те, що вони так тепло прийняли тебе. Дякую Богові за те, що ти з’явилася в моєму житті.</p>
+    <p data-reveal>І дякую тобі за те, що ти змінюєшся і змінюєш мене. Я вже не той хлопець, який стояв біля АТБ і ще нічого не знав. Тепер я знаю: усе, що я роблю, я роблю для тебе, для нас, для нашого майбутнього.</p>
+  </div>
+</section>
+
+<section class="chapter reasons-chapter" id="c13">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">💞</span>
+      <span class="chapter-num">Розділ 13</span>
+      <h2>30 місяців — 30 причин</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>За ці тридцять місяців я не раз ловив себе на думці: причин кохати тебе стільки, що вони не вміщаються в жоден лист. Але спробую хоча б по одній за кожен місяць.</p>
+    <ol class="reasons"><li data-reveal>За те, що ти помахала нам першою — на світлофорі біля АТБ.</li><li data-reveal>За дві косички, білу футболку й штани-парашути, які я пам’ятаю й досі.</li><li data-reveal>За макарончик із тарілки Влади — і за те, що ти досі «Макарончик».</li><li data-reveal>За офіціанта, якого ти покликала так, що він таки прийшов.</li><li data-reveal>За «А давай, чому б ні».</li><li data-reveal>За «так» кільцю від ключів.</li><li data-reveal>За поцілунок під грозою.</li><li data-reveal>За ромашки, які ти любиш і які я шукав у Миколаєві.</li><li data-reveal>За твій танець, від якого в мене мурашки.</li><li data-reveal>За те, що твоя родина прийняла мене як свого.</li><li data-reveal>За Лізу з її радісним «Де!».</li><li data-reveal>За твої обійми, які завжди як дім.</li><li data-reveal>За «доброго ранку» — тепер уже вживу.</li><li data-reveal>За наше «капа капа».</li><li data-reveal>За те, що ти чухаєш мені спину.</li><li data-reveal>За пахлаву, трубочки й шаурму.</li><li data-reveal>За те, що ти ліпиш пластилінових сніговиків разом зі мною.</li><li data-reveal>За нашу першу спільну ялинку.</li><li data-reveal>За сніжки об одинадцятій вечора.</li><li data-reveal>За Львів, графіті й термос.</li><li data-reveal>За вечір у «Ренесансі» й твою сукню, у якій ти сяяла.</li><li data-reveal>За торт, на якому «грошей вистачило тільки на тортик».</li><li data-reveal>За твоє розуміння, коли з грошима складно.</li><li data-reveal>За підтримку навіть на відстані.</li><li data-reveal>За те, що ти змінюєшся для нас і змінюєш мене.</li><li data-reveal>За те, що ти даєш мені сміливість говорити про те, що я роками ховав.</li><li data-reveal>За те, що поруч із тобою навіть мовчати хочеться.</li><li data-reveal>За ніч на балконі восьмого поверху.</li><li data-reveal>За те, що ти — мій дім.</li><li data-reveal>За те, що ти — це ти.</li></ol>
+  </div>
+</section>
+
+<section class="chapter dark" id="c14">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">❤️</span>
+      <span class="chapter-num">Розділ 14</span>
+      <h2>Моє кохання</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя маленька, моя киця ❤️</p>
+    <p data-reveal>Два з половиною роки тому я махнув тобі рукою через дорогу біля АТБ і навіть не підозрював, що махаю своєму дому. Сьогодні мій дім — це ти.</p>
+    <p data-reveal>Пам’ятаєш, я колись казав, що наші стосунки — це будинок, який ми будуємо з довіри, розмов і прогулянок під дощем? Тоді в нього були фундамент і стіни. Тепер у цього дому є справжня адреса, ялинка в кутку, спільні вечері й наше «капа капа» перед сном. Ми вже не будуємо його на словах — ми в ньому живемо.</p>
+    <p data-reveal>Ти — моя дівчина, моя опора, моє «ми». Ти найцінніше, що в мене є, і найкраще, що зі мною траплялося. Дякую, що ти поруч у тихі вечори й галасливі дні, у снігу й під дощем, на балконі восьмого поверху й на львівських вуличках. Дякую, що за ці роки ти навчила мене не лише кохати, а й бути поруч так, як потрібно саме тобі.</p>
+    <p data-reveal>Усе, що я пишу тобі в цих листах, — лише мала частина того, що я відчуваю щодня. Бо справжнє кохання складається не з великих слів, а з маленьких речей: шаурми, принесеної просто так, масажу ніжок перед сном, сніжків о одинадцятій вечора й «доброго ранку» вживу.</p>
+    <div class="gallery " style="--sum:2.249"><figure style="--ar:0.7493" data-full="img/42.jpg" data-cap=""><img src="img/s/42.jpg" width="1124" height="1500" loading="lazy" decoding="async" alt="Наше фото 42"></figure><figure style="--ar:0.7500" data-full="img/59.jpg" data-cap=""><img src="img/s/59.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Наше фото 59"></figure><figure style="--ar:0.7500" data-full="img/72.jpg" data-cap=""><img src="img/s/72.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 72"></figure></div>
+
+  </div>
+</section>
+
+<section class="chapter dark" id="c15">
+  <div class="wrap">
+    <header class="chapter-head" data-reveal>
+      <span class="chapter-icon" aria-hidden="true">✨</span>
+      <span class="chapter-num">Розділ 15</span>
+      <h2>Моя обіцянка</h2>
+      <span class="orn" aria-hidden="true"><i></i><b>❤</b><i></i></span>
+    </header>
+    <p class="sal" data-reveal>Моя киця ❤️</p>
+    <p data-reveal>Я пообіцяю тобі те, що вже обіцяв, і додам нове. Я й надалі буду твоєю опорою, твоїм плечем і твоїм захистом. Я й надалі робитиму все, щоб твої батьки були спокійні, коли ти зі мною, і щоб ти ніколи не пошкодувала про свій вибір. Я вчитимуся чути тебе навіть тоді, коли хочеться сперечатись. Я не відпущу твою руку — ні в снігу Карпат, ні на львівській бруківці, ні в будні, коли в нас обох немає сил. А якщо знадобиться — знову кину все й поїду до тебе першим автобусом, як на твій випускний.</p>
+    <p data-reveal>Попереду ще Новий рік, ще багато днів народжень, ще багато наших «капа капа», подорожей, мрій і маленьких перемог. І якщо ти колись запитаєш мене, що таке любов, я просто покажу тобі наше спільне фото.</p>
+    <div class="gallery " style="--sum:1.500"><figure style="--ar:0.7500" data-full="img/4.jpg" data-cap=""><img src="img/s/4.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 4"></figure><figure style="--ar:0.7500" data-full="img/16.jpg" data-cap=""><img src="img/s/16.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Наше фото 16"></figure></div>
+
+    <p class="date-line" data-reveal>Нам 2,5 роки. З нашою датою, моя киця ❤️</p>
+    <p class="closing" data-reveal>Дякую, що ти — моя. Дякую, що ти поруч. Дякую, що ти — ти. Цьомаю тебе, моя маленька. До нескінченності й назад 💋</p>
+    <p class="closing" data-reveal>Твій Денис ❤️</p>
+  </div>
+</section>
+
+  <!-- Фінальне запитання -->
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <h2 data-reveal>Один маленький запит</h2>
+      <p data-reveal>Скажи чесно, ти все ще мене кохаєш?</p>
+      <div class="ask-buttons" id="ask-buttons" data-reveal>
+        <button class="btn yes" id="yes" type="button">Так ❤</button>
+        <button class="btn no" id="no" type="button">Ні</button>
+      </div>
+      <p class="ask-answer" id="ask-answer" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Зроблено з любов’ю · Денис · 12.12.2026</p>
+  <button id="to-top" type="button">Вгору ↑</button>
+</footer>
+
+<!-- Перегляд фото -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="Закрити">✕</button>
+  <button class="lb-prev" type="button" aria-label="Попереднє">‹</button>
+  <button class="lb-next" type="button" aria-label="Наступне">›</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
